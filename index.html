@@ -79,10 +79,11 @@ const DEPS=[...new Set(P.flatMap(p=>p.deps))];
 try{if(new URLSearchParams(location.search).get("liberar")===LIBERAR)localStorage.removeItem(CHAVE)}catch(e){}
 const jaVotou=()=>{try{return localStorage.getItem(CHAVE)==="1"}catch(e){return false}};
 const marcar=()=>{try{localStorage.setItem(CHAVE,"1")}catch(e){}};
+const DIG=P[0].n.length;
 let d="",modo="v",ident=false,NOME="",NOMEL="",ESC=[],ESCN=[],MEU="";
 const $=id=>document.getElementById(id);
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const cand=()=>d.length===2?P.find(p=>p.n===d)||null:null;
+const cand=()=>d.length===DIG?P.find(p=>p.n===d)||null:null;
 const rot=p=>p.n+" - "+p.nome;
 function beep(f,t){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+t/1000)}catch(e){}}
 let temMp3=true;
@@ -98,9 +99,9 @@ let h='<div class="cargo">SEU VOTO PARA</div><div class="titulo">Voluntário</di
 if(modo==="b")h+='<div class="aviso">VOTO EM BRANCO</div>';
 else{
 h+='<div class="num"><span class="l">Número:</span>';
-for(let i=0;i<2;i++)h+='<div class="box'+(i===d.length?' cur':'')+'">'+(d[i]||"")+'</div>';
+for(let i=0;i<DIG;i++)h+='<div class="box'+(i===d.length?' cur':'')+'">'+(d[i]||"")+'</div>';
 h+='</div>';
-if(d.length===2){const c=cand();
+if(d.length===DIG){const c=cand();
 if(!c)h+='<div class="info"><div class="txt"><b>NÚMERO ERRADO</b><br><b>VOTO NULO</b></div></div>';
 else h+='<div class="info"><div class="txt"><b>Voluntário:</b> '+c.nome+'<br><b>Departamento:</b> '+c.deps.join(", ")+(ESCN.includes(d)?'<br><b style="color:#b91c1c">Você já escolheu este voluntário.</b>':'')+(d===MEU?'<br><b style="color:#b91c1c">Líder não vota em si mesmo.</b>':'')+'</div><div class="foto"><span>'+c.nome[0]+'</span><img src="'+d+'.jpg" data-b="'+d+'" alt="" onerror="fe(this)"></div></div>'}
 }
@@ -108,7 +109,7 @@ h+='<div class="rodape">'+(ESCN.filter(x=>x).length?'Já escolhidos: '+ESCN.filt
 t.innerHTML=h;
 }
 const bloq=()=>jaVotou()||!ident;
-function tecla(x){if(modo!=="v"||d.length>=2||bloq())return;d+=x;beep(900,80);render()}
+function tecla(x){if(modo!=="v"||d.length>=DIG||bloq())return;d+=x;beep(900,80);render()}
 function corrige(){if(modo==="x"||bloq())return;d="";modo="v";beep(500,80);render()}
 function branco(){if(modo==="x"||bloq())return;d="";modo="b";beep(700,80);render()}
 function confirma(){
@@ -116,7 +117,7 @@ if(modo==="x"||bloq())return;
 let r,c="";
 if(modo==="b")r="Voto em branco";
 else{
-if(d.length<2){beep(300,200);return}
+if(d.length<DIG){beep(300,200);return}
 const p=cand();
 if(!p)r="Voto nulo";
 else{if(ESCN.includes(d)||d===MEU){beep(300,300);return}r=rot(p);c=d}
