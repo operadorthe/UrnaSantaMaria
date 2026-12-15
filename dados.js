@@ -185,7 +185,7 @@ const LID=[
 ["Mara Granja (Torre de Oração)","Mara Granja"],
 ["Maria Eduarda Mendonça (Verbo Crianças)",null],
 ["Maria Eduarda Ramos (Verbo Crianças)",null],
-["Mariana Iza (Gestão de Culto e Louvor)","Mariana Iza"],
+["Mariana Iza (Louvor)","Mariana Iza"],
 ["Marly Paiva (Discipulado)","Marly Paiva"],
 ["Milena Caroline (Gestão de Culto)","Milena Caroline"],
 ["Ricardo Montelli (Comunicação)",null],
@@ -213,7 +213,7 @@ const L=[
 ["Alexandre Costa e Vanessa Alves","Evangelismo"],
 ["Zilda Carvalho","Evangelismo Hospital"],
 ["Gileno Gonzaga e Rosenete Brandão","Eventos"],
-["Mariana Iza e Milena Caroline","Gestão de Culto"],
+["Milena Caroline","Gestão de Culto"],
 ["Kennedy Peixoto e Mariana Iza","Louvor"],
 ["Marly Paiva","Discipulado"]
 ];
